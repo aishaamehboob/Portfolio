@@ -1,0 +1,6 @@
+.split-text { display: inline; perspective: 700px; }
+.split-word { display: inline-block; transform-origin: 50% 100%; will-change: transform, opacity; }
+.split-text-wave { will-change: transform, opacity; }
+@media (prefers-reduced-motion: reduce) {
+  .split-text, .split-word, .split-text-wave { will-change: auto; }
+}

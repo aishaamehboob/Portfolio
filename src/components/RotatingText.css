@@ -1,0 +1,16 @@
+.rotating-text {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 250px;
+  min-height: 27px;
+  overflow: hidden;
+  color: var(--primary, #f5eff2);
+  font-size: 15px;
+  font-weight: 550;
+}
+
+.rotating-text-word { display: inline-block; }
+@media (max-width: 560px) {
+  .rotating-text { min-width: 0; min-height: 22px; font-size: 13px; }
+}

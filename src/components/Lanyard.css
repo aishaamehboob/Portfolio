@@ -1,0 +1,104 @@
+.lanyard-scene {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 390px;
+  padding-top: 82px;
+  perspective: 1000px;
+}
+
+.lanyard-cord {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 122px;
+  height: 93px;
+  border: 1px solid rgba(232, 164, 147, 0.6);
+  border-bottom: 0;
+  border-radius: 80px 80px 0 0;
+  transform: translateX(-50%);
+}
+
+.lanyard-cord::after {
+  position: absolute;
+  right: -1px;
+  bottom: -3px;
+  left: -1px;
+  height: 42px;
+  border: 1px solid rgba(232, 164, 147, 0.6);
+  border-top: 0;
+  border-radius: 0 0 65px 65px;
+  content: "";
+}
+
+.lanyard-cord span {
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  width: 8px;
+  height: 18px;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  transform: translateX(-50%);
+}
+
+.lanyard-card {
+  --card-rotate-x: 0deg;
+  --card-rotate-y: 0deg;
+  position: relative;
+  width: 220px;
+  height: 282px;
+  padding: 0;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  color: inherit;
+  cursor: grab;
+  transform: rotateX(var(--card-rotate-x)) rotateY(var(--card-rotate-y));
+  transform-style: preserve-3d;
+  transition: transform 0.48s cubic-bezier(0.2, 0.72, 0.2, 1);
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lanyard-card:active { cursor: grabbing; }
+.lanyard-card.is-dragging { transition: none; }
+.lanyard-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: inherit;
+  background: #17171b;
+  backface-visibility: hidden;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.3);
+  text-align: left;
+}
+
+.lanyard-front { background: linear-gradient(160deg, #302333, #17121c 82%); }
+.lanyard-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(rgba(235, 190, 178, 0.91), rgba(210, 183, 211, 0.94)), var(--back-image) center 30% / cover;
+  color: #241a29;
+}
+.lanyard-card-photo {
+  display: block;
+  height: 182px;
+  margin-bottom: 13px;
+  border-radius: 7px;
+  background: var(--front-image) center 30% / cover no-repeat var(--ground);
+  filter: grayscale(1);
+}
+
+.lanyard-card-name { font: 750 11px/1.35 var(--display); letter-spacing: 0.05em; }
+.lanyard-card-role, .lanyard-card-code { margin-top: 5px; color: #a1a1aa; font: 8px/1.4 var(--label-font); letter-spacing: 0.08em; }
+.lanyard-card-code { margin-top: auto; }
+.lanyard-back .lanyard-card-role { color: rgba(15, 15, 17, 0.68); }
+.lanyard-back .lanyard-card-code { color: rgba(15, 15, 17, 0.56); }
+.lanyard-back-mark { margin-bottom: auto; color: rgba(15, 15, 17, 0.24); font: 900 112px/0.8 var(--display); letter-spacing: -0.12em; }
+.lanyard-back .lanyard-card-name { font-size: 24px; line-height: 1.02; letter-spacing: -0.06em; }
+@media (prefers-reduced-motion: reduce) { .lanyard-card { transition: none; } }
