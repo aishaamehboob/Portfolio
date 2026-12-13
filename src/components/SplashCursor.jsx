@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import "./SplashCursor.css";
 
-export default function SplashCursor({ rainbow = true, size = 1, force = 1, swirl = 3, trail = 1, clickSplash = true }) {
+export default function SplashCursor({ rainbow = true, tint = "#A9CDB7", size = 1, force = 1, swirl = 3, trail = 1, clickSplash = true }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -11,6 +11,8 @@ export default function SplashCursor({ rainbow = true, size = 1, force = 1, swir
 
     const points = [];
     const splashes = [];
+    const color = /^#[\da-f]{6}$/i.test(tint) ? tint.slice(1) : "a9cdb7";
+    const rgb = [0, 2, 4].map((offset) => Number.parseInt(color.slice(offset, offset + 2), 16)).join(", ");
     let frame = 0;
     let width = 0;
     let height = 0;
@@ -78,9 +80,9 @@ export default function SplashCursor({ rainbow = true, size = 1, force = 1, swir
           continue;
         }
 
-        const color = rainbow ? `hsla(${point.hue}, 77%, 69%, ${point.life * 0.18})` : `rgba(167, 239, 158, ${point.life * 0.2})`;
+        const pointColor = rainbow ? `hsla(${point.hue}, 77%, 69%, ${point.life * 0.18})` : `rgba(${rgb}, ${point.life * 0.2})`;
         const gradient = context.createRadialGradient(point.x, point.y, 0, point.x, point.y, point.radius);
-        gradient.addColorStop(0, color);
+        gradient.addColorStop(0, pointColor);
         gradient.addColorStop(1, "transparent");
         context.fillStyle = gradient;
         context.beginPath();
@@ -99,7 +101,7 @@ export default function SplashCursor({ rainbow = true, size = 1, force = 1, swir
         context.beginPath();
         context.strokeStyle = rainbow
           ? `hsla(${splash.hue}, 82%, 73%, ${splash.life * 0.6})`
-          : `rgba(167, 239, 158, ${splash.life * 0.6})`;
+          : `rgba(${rgb}, ${splash.life * 0.6})`;
         context.lineWidth = Math.max(0.5, 2 * splash.life);
         context.arc(splash.x, splash.y, splash.radius, 0, Math.PI * 2);
         context.stroke();
@@ -119,7 +121,7 @@ export default function SplashCursor({ rainbow = true, size = 1, force = 1, swir
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("click", onClick);
     };
-  }, [clickSplash, force, rainbow, size, swirl, trail]);
+  }, [clickSplash, force, rainbow, size, swirl, tint, trail]);
 
   return <canvas ref={canvasRef} className="splash-cursor" aria-hidden="true" />;
 }

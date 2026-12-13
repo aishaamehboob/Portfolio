@@ -46,7 +46,7 @@ const skillGroups = [
 
 function SectionLabel({ children, number }) {
   return (
-    <div className="section-label">
+    <div className="section-label" data-reveal>
       <span>{number}</span>
       <span>{children}</span>
     </div>
@@ -58,6 +58,47 @@ function App() {
   const laserSurfaceRef = useRef(null);
 
   useEffect(() => {
+    const textTargets = document.querySelectorAll([
+      ".wordmark",
+      ".header-contact",
+      ".hero .eyebrow",
+      ".hero-role-row",
+      ".hero-link",
+      ".hero-bottomline > span",
+      ".portrait-caption",
+      ".section-label",
+      ".section-side-note",
+      ".about-copy p",
+      ".text-link",
+      ".education-card-top",
+      ".education-icon",
+      ".education-card h3",
+      ".education-card p",
+      ".education-location",
+      ".section-intro",
+      ".timeline-kicker",
+      ".timeline-item h3",
+      ".timeline-item div > p:last-child",
+      ".lanyard-note",
+      ".lanyard-instruction",
+      ".skill-group-title h3",
+      ".skill-tag",
+      ".contact-kicker",
+      ".contact-details > p",
+      ".email-row",
+      ".contact-details > .specular-button",
+      ".social-grid a",
+      ".site-footer > *",
+    ].join(", "));
+    const siblingIndices = new Map();
+    textTargets.forEach((target) => {
+      target.dataset.reveal = "";
+      const parent = target.parentElement;
+      const index = siblingIndices.get(parent) ?? 0;
+      target.style.setProperty("--reveal-delay", `${Math.min(index, 4) * 80}ms`);
+      siblingIndices.set(parent, index + 1);
+    });
+
     const targets = Array.from(document.querySelectorAll("[data-reveal]"));
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
       targets.forEach((target) => target.classList.add("is-visible"));
@@ -66,11 +107,9 @@ function App() {
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
+        entry.target.classList.toggle("is-visible", entry.isIntersecting);
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
 
     targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
@@ -91,7 +130,7 @@ function App() {
   return (
     <>
       <FaultyTerminal
-        tint="#A7EF9E"
+        tint="#A9CDB7"
         glyphs="blocks"
         scale={1.5}
         digitSize={1.2}
@@ -105,7 +144,7 @@ function App() {
         vignette={0.25}
         clickEffect="glitch"
       />
-      <SplashCursor rainbow size={1} force={1} swirl={3} trail={1} clickSplash />
+      <SplashCursor rainbow={false} tint="#A9CDB7" size={1} force={1} swirl={3} trail={1} clickSplash />
       <header className="site-header">
         <a className="wordmark" href="#home" aria-label="Aisha Mehboob, home">
           <span className="wordmark-icon">A</span>
@@ -120,13 +159,13 @@ function App() {
           <LaserFlow
             surfaceRef={laserSurfaceRef}
             beamPosition={0.6}
-            color="#10b981"
-            intensity={1.8}
-            flare={1.5}
-            spread={1.5}
-            spill={1}
-            fog={0.2}
-            dust={1.6}
+            color="#A9CDB7"
+            intensity={1.35}
+            flare={1.2}
+            spread={1.2}
+            spill={0.75}
+            fog={0.14}
+            dust={1.1}
           />
           <div className="hero-grid">
             <div className="hero-copy">
@@ -166,7 +205,7 @@ function App() {
           <SectionLabel number="01">A LITTLE ABOUT ME</SectionLabel>
           <div className="about-layout">
             <h2 className="section-heading"><SplitText effect="wave">Curious by nature.<br /><span>Creative by choice.</span></SplitText></h2>
-            <div className="about-copy" data-reveal>
+            <div className="about-copy">
               <p>I’m Aisha Mehboob, from Pathanamthitta, Kerala. I’m studying B.Tech in Computer Science and Engineering (Artificial Intelligence) at Providence College of Engineering, Chengannur, Alappuzha (2025–2029).</p>
               <p>As an IEEE designer, I bring together AI/ML, design, and visual storytelling.</p>
               <a href="#education" className="text-link">A LITTLE MORE <span aria-hidden="true">↓</span></a>
@@ -182,14 +221,14 @@ function App() {
             <span className="section-side-note">A FOUNDATION IN COMPUTING &amp; AI</span>
           </div>
           <div className="education-grid">
-            <article className="education-card education-card-current" data-reveal style={{ "--reveal-delay": "0ms" }}>
+            <article className="education-card education-card-current">
               <div className="education-card-top"><span>01 / CURRENT</span><span>2025 — 2029</span></div>
               <div className="education-icon" aria-hidden="true">✳</div>
               <h3>B.Tech in Computer Science<br />&amp; Engineering <span>(AI)</span></h3>
               <p>Providence College of Engineering</p>
               <span className="education-location">CHENGANNUR, ALAPPUZHA</span>
             </article>
-            <article className="education-card education-card-prior" data-reveal style={{ "--reveal-delay": "110ms" }}>
+            <article className="education-card education-card-prior">
               <div className="education-card-top"><span>02 / SCHOOL</span><span>2023 — 2025</span></div>
               <div className="education-icon education-icon-muted" aria-hidden="true">↗</div>
               <h3>High School &amp;<br />Higher Secondary</h3>
@@ -210,16 +249,16 @@ function App() {
           </div>
           <div className="journey-layout">
             <ol className="timeline">
-              <li className="timeline-item" data-reveal style={{ "--reveal-delay": "0ms" }}>
+              <li className="timeline-item">
                 <span className="timeline-marker">01</span>
                 <div><p className="timeline-kicker">CURRENT ROLE · IEEE</p><h3>IEEE Designer</h3><p>Creating visual and design assets alongside B.Tech CSE (AI) studies at Providence College of Engineering.</p></div>
               </li>
-              <li className="timeline-item" data-reveal style={{ "--reveal-delay": "110ms" }}>
+              <li className="timeline-item">
                 <span className="timeline-marker">02</span>
                 <div><p className="timeline-kicker">EXPERIENCE &amp; LEARNING</p><h3>Exploring machine learning &amp; Gen AI</h3><p>Machine Learning Intern at Srishti Innovative, Gen AI workshop, AI Agents Intensive Capstone Project, and AI Prompt Collection experience.</p></div>
               </li>
             </ol>
-            <div className="lanyard-showcase" data-reveal>
+            <div className="lanyard-showcase">
               <p className="lanyard-note">A LITTLE INTRODUCTION, ON A CARD</p>
               <Lanyard frontImage="/assets/aisha-portrait-mono.jpeg" backImage="/assets/aisha-portrait-mono.jpeg" interactive />
               <span className="lanyard-instruction">DRAG TO MOVE <span>·</span> CLICK TO FLIP</span>
@@ -235,9 +274,9 @@ function App() {
           </div>
           <div className="skills-list">
             {skillGroups.map((group, index) => (
-              <div className="skill-group" key={group.title} data-reveal style={{ "--reveal-delay": `${index * 90}ms` }}>
+              <div className="skill-group" key={group.title}>
                 <div className="skill-group-title"><span>0{index + 1}</span><h3>{group.title}</h3></div>
-                <div className="skill-tags">{group.items.map((skill) => <span className="skill-tag" key={skill}>{skill}</span>)}</div>
+                <div className="skill-tags">{group.items.map((skill, skillIndex) => <span className="skill-tag" key={skill} style={{ "--reveal-delay": `${skillIndex * 65}ms` }}>{skill}</span>)}</div>
               </div>
             ))}
           </div>
@@ -250,7 +289,7 @@ function App() {
               <p className="contact-kicker">HAVE SOMETHING IN MIND?</p>
               <h2 className="contact-heading"><SplitText effect="wave">Let’s make<br />something matter.</SplitText></h2>
             </div>
-            <div className="contact-details" data-reveal>
+            <div className="contact-details">
               <p>For design, AI, or a good conversation — my inbox is open.</p>
               <div className="email-row">
                 <a className="email-link" href={emailHref}>aishamehboob2007@gmail.com <span aria-hidden="true">↗</span></a>

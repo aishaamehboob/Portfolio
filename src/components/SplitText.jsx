@@ -41,7 +41,7 @@ export default function SplitText({ children, trigger = "view", effect = "rise",
       scrollTrigger: trigger === "view" ? {
         trigger: textRef.current,
         start: "top 88%",
-        toggleActions: "play none none none",
+        toggleActions: "play reverse play reverse",
       } : undefined,
     });
   }, { scope: textRef });
